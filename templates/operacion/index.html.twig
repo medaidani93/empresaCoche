@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contratos (Operaciones){% endblock %}
+
+{% block body %}
+    <h1>Listado de Contratos</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Coche</th>
+                <th>Tipo</th>
+                <th>Cliente</th>
+                <th>Precio</th>
+                <th>ID Cliente</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for operacion in operacions %}
+            <tr>
+                <td>{{ operacion.id }}</td>
+                <td>{{ operacion.coche }}</td>
+                <td>{{ operacion.tipo }}</td>
+                <td>{{ operacion.cliente }}</td>
+                <td>{{ operacion.precio }} €</td>
+                <td>{{ operacion.idClient }}</td>
+                <td>
+                    <a href="{{ path('app_operacion_show', {'id': operacion.id}) }}">Ver</a>
+                    <a href="{{ path('app_operacion_edit', {'id': operacion.id}) }}">Editar</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">No hay contratos registrados todavía</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_operacion_new') }}">Nuevo contrato manual</a>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Listado de Coches{% endblock %}
+
+{% block body %}
+    <h1>Listado de Coches</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Precio</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for coche in coches %}
+            <tr>
+                <td>{{ coche.id }}</td>
+                <td>{{ coche.marca }}</td>
+                <td>{{ coche.modelo }}</td>
+                <td>{{ coche.precio }} €</td>
+                <td>
+                    {% if coche.imagen %}
+                        <img src="{{ asset('uploads/coches/' ~ coche.imagen) }}" alt="{{ coche.modelo }}" width="120">
+                    {% else %}
+                        Sin foto
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_coche_show', {'id': coche.id}) }}">Ver</a>
+                    <a href="{{ path('app_coche_edit', {'id': coche.id}) }}">Editar</a>
+
+                    {% if app.user %}
+                        <form method="post" action="{{ path('app_coche_comprar', {'id': coche.id}) }}" style="display:inline;" onsubmit="return confirm('¿Confirmar la compra de este {{ coche.marca }} {{ coche.modelo }} por {{ coche.precio }} €?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('comprar' ~ coche.id) }}">
+                            <button type="submit" style="background:#16a34a; color:#fff; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; margin-left:6px;">Comprar</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">No hay coches registrados todavía</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_coche_new') }}">Añadir nuevo coche</a>
+
+    {% if app.user %}
+        | <a href="{{ path('app_coche_vender') }}" style="font-weight:bold; color:#1d4ed8;">Vender mi coche</a>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Detalle de Operación{% endblock %}
+
+{% block body %}
+    <h1>Detalle de la operación</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ operacion.id }}</td>
+            </tr>
+            <tr>
+                <th>Tipo</th>
+                <td>{{ operacion.tipo }}</td>
+            </tr>
+            <tr>
+                <th>Cliente</th>
+                <td>{{ operacion.cliente }}</td>
+            </tr>
+            <tr>
+                <th>Vehículo</th>
+                <td>{{ operacion.coche }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_operacion_index') }}">Volver al listado</a> |
+    <a href="{{ path('app_operacion_edit', {'id': operacion.id}) }}">Editar</a>
+
+    {{ include('operacion/_delete_form.html.twig') }}
+{% endblock %}

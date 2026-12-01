@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}nueva operacion{% endblock %}
+
+{% block body %}
+    <h1>Create new Operacion</h1>
+
+    {{ include('operacion/_form.html.twig') }}
+
+    <a href="{{ path('app_operacion_index') }}">back to list</a>
+{% endblock %}
